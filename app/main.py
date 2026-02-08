@@ -50,7 +50,7 @@ def main():
     print("Logs from your program will appear here!", file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
-    first_tool_call = chat.choices[0].message.toolcalls[0]
+    first_tool_call = chat.choices[0].message.tool_calls[0]
     func_name = msg.function.name
     args = json.loads(msg.function.arguments)
     file_path = args['file_path']
