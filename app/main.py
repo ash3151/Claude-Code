@@ -51,7 +51,7 @@ def main():
 
     # TODO: Uncomment the following line to pass the first stage
     first_tool_call = chat.choices[0].message.tool_calls[0]
-    func_name = msg.function.name
+    func_name = first_tool_call.function.name
     args = json.loads(msg.function.arguments)
     file_path = args['file_path']
     with open(file_path, 'r') as file:
