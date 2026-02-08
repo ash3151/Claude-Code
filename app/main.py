@@ -53,8 +53,9 @@ def main():
     message = chat.choices[0].message
 
     if not message.tool_calls:
-        # No tool requested — exit cleanly
-        sys.exit(0)
+        
+        print(0)
+        return 
 
     first_tool_call = message.tool_calls[0]
 
