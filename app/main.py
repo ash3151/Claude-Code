@@ -52,19 +52,21 @@ def main():
     # TODO: Uncomment the following line to pass the first stage
     message = chat.choices[0].message
 
-    if not message.tool_calls:
-        
-        #print(1)
-        return 
+    if message.tool_calls:
+        tool_call = message.tool_calls[0]
+        func_name = tool_call.function.name
+        args = json.loads(tool_call.function.arguments)
 
-    first_tool_call = message.tool_calls[0]
+        if func_name == "Read":
+            file_path = args["file_path"]
+            with open(file_path, "r") as f:
+                content = f.read()
+            print(content)
+    else:
+        # NORMAL LLM RESPONSE (YY2 case)
+        if message.content is not None:
+            print(message.content)
 
-    func_name = first_tool_call.function.name
-    args = json.loads(first_tool_call.function.arguments)
-    file_path = args['file_path']
-    with open(file_path, 'r') as file:
-        content = file.read()
-        print(content)
     # print(chat.choices[0].message.content)
 
 
