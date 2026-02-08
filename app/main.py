@@ -54,7 +54,7 @@ def main():
 
     if not message.tool_calls:
         
-        print(1)
+        #print(1)
         return 
 
     first_tool_call = message.tool_calls[0]
