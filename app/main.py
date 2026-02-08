@@ -50,7 +50,14 @@ def main():
     print("Logs from your program will appear here!", file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
-    first_tool_call = chat.choices[0].message.tool_calls[0]
+    message = chat.choices[0].message
+
+    if not message.tool_calls:
+        # No tool requested — exit cleanly
+        sys.exit(0)
+
+    first_tool_call = message.tool_calls[0]
+
     func_name = first_tool_call.function.name
     args = json.loads(first_tool_call.function.arguments)
     file_path = args['file_path']
