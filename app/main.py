@@ -127,7 +127,7 @@ def main():
 
                 if func_name == "Bash":
                     cmd = args["command"]
-                    result = subprocess.run(cmd, capture_output=True, text=True)
+                    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
                     if result.stdout:
                         messages.append({
                             "role":"tool",
@@ -137,7 +137,7 @@ def main():
                     else:
                         messages.append({
                             "role":"tool",
-                            "tool_call_id":c1.id,
+                            "tool_call_id":cl.id,
                             "content":result.stderr
                             })
             continue
