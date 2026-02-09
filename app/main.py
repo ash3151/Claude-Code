@@ -2,6 +2,7 @@ import argparse
 import os
 import sys
 import json
+import subprocess
 
 from openai import OpenAI
 
@@ -64,7 +65,25 @@ def main():
                       }
                     }
                   }
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "Bash",
+                    "description": "Execute a shell command",
+                    "parameters": {
+                      "type": "object",
+                      "required": ["command"],
+                      "properties": {
+                        "command": {
+                          "type": "string",
+                          "description": "The command to execute"
+                        }
+                      }
+                    }
+                  }
                 }
+
             ],
         )
 
@@ -105,6 +124,23 @@ def main():
                         "tool_call_id":cl.id,
                         "content":cntnt
                         })
+
+                if func_name == "Bash":
+                    file_path = args["file_path"]
+                    cmd = args["command"]
+                    result = subprocess.run([cmd], capture_output=True, text=True)
+                    if result.stdout:
+                        messages.append({
+                            "role":"tool",
+                            "tool_call_id":cl.id,
+                            "content":result.stdout
+                            })
+                    else:
+                        messages.append({
+                            "role":"tool",
+                            "tool_call_id":c1.id,
+                            "content":result.stderr
+                            })
             continue
         
         # NORMAL LLM RESPONSE (YY2 case)
