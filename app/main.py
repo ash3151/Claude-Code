@@ -25,7 +25,7 @@ def main():
     while True:
         chat = client.chat.completions.create(
             model="anthropic/claude-haiku-4.5",
-            messages,
+            messages = messages,
             tools=[
                 {
                   "type": "function",
@@ -67,7 +67,11 @@ def main():
                     file_path = args["file_path"]
                     with open(file_path, "r") as f:
                         content = f.read()
-                    messages.append(content)
+                    messages.append({
+                        "role":"tool",
+                        "tool_call_id":cl.id,
+                        "content":content
+                        })
             continue
         
         # NORMAL LLM RESPONSE (YY2 case)
