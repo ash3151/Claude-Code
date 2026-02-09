@@ -126,7 +126,6 @@ def main():
                         })
 
                 if func_name == "Bash":
-                    file_path = args["file_path"]
                     cmd = args["command"]
                     result = subprocess.run([cmd], capture_output=True, text=True)
                     if result.stdout:
