@@ -43,6 +43,27 @@ def main():
                       "required": ["file_path"]
                     }
                   }
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "Write",
+                    "description": "Write content to a file",
+                    "parameters": {
+                      "type": "object",
+                      "required": ["file_path", "content"],
+                      "properties": {
+                        "file_path": {
+                          "type": "string",
+                          "description": "The path of the file to write to"
+                        },
+                        "content": {
+                          "type": "string",
+                          "description": "The content to write to the file"
+                        }
+                      }
+                    }
+                  }
                 }
             ],
         )
@@ -71,6 +92,18 @@ def main():
                         "role":"tool",
                         "tool_call_id":cl.id,
                         "content":content
+                        })
+
+                if func_name == "Write":
+                    file_path = args["file_path"]
+                    cntnt = args["content"]
+                    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+                    with open(file_path, "w") as f:
+                        f.write(cntnt)
+                    messages.append({
+                        "role":"tool",
+                        "tool_call_id":cl.id,
+                        "content":cntnt
                         })
             continue
         
